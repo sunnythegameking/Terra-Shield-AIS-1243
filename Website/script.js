@@ -1,18 +1,48 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const mapContainer = document.getElementById('climate-map');
-    if (!mapContainer) return;
+    // --- Community Projects Category Filter ---
+    const filterButtons = document.querySelectorAll('.filter-pills .pill');
+    const projectCards = document.querySelectorAll('.project-card');
+    const emptyStateMsg = document.getElementById('no-projects-msg');
 
-    // Ensure container has explicit height in case CSS hasn't painted yet
+    function applyProjectFilter(selectedFilter) {
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            const shouldShow = selectedFilter === 'all' || category === selectedFilter;
+            card.style.display = shouldShow ? 'flex' : 'none';
+            if (shouldShow) {
+                visibleCount += 1;
+            }
+        });
+
+        if (emptyStateMsg) {
+            emptyStateMsg.hidden = visibleCount > 0;
+        }
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const selectedFilter = button.getAttribute('data-filter') || 'all';
+            applyProjectFilter(selectedFilter);
+        });
+    });
+
+    // --- Global Climate Tracking Map ---
+    const mapContainer = document.getElementById('climate-map');
+    if (!mapContainer || typeof L === 'undefined') return;
+
     mapContainer.style.height = '450px';
     mapContainer.style.width = '100%';
 
-    // Initialize map centered globally
     const map = L.map('climate-map', {
         zoomControl: true,
         fadeAnimation: true
     }).setView([20, 0], 3);
 
-    // Standard OpenStreetMap Tile Layer
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         minZoom: 1,
@@ -20,28 +50,35 @@ document.addEventListener('DOMContentLoaded', function () {
         errorTileUrl: ''
     }).addTo(map);
 
-    // Fetch active radar overlay timestamp dynamically
     fetch('https://api.rainviewer.com/public/weather-maps.json')
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) {
+                throw new Error(`RainViewer HTTP ${res.status}`);
+            }
+            return res.json();
+        })
         .then(data => {
-            if (data && data.radar && data.radar.past && data.radar.past.length > 0) {
-                const latestFrame = data.radar.past[data.radar.past.length - 1];
-                const liveRadarLayer = L.tileLayer(`https://tilecache.rainviewer.com${latestFrame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
-                    maxZoom: 19,
-                    minZoom: 1,
-                    attribution: '© RainViewer',
-                    opacity: 0.65,
-                    errorTileUrl: ''
-                }).addTo(map);
+            const pastFrames = data?.radar?.past;
+            if (Array.isArray(pastFrames) && pastFrames.length > 0) {
+                const latestFrame = pastFrames[pastFrames.length - 1];
+                const liveRadarLayer = L.tileLayer(
+                    `https://tilecache.rainviewer.com${latestFrame.path}/256/{z}/{x}/{y}/2/1_1.png`,
+                    {
+                        maxZoom: 19,
+                        minZoom: 1,
+                        attribution: '&copy; RainViewer',
+                        opacity: 0.65,
+                        errorTileUrl: ''
+                    }
+                ).addTo(map);
 
-                L.control.layers(null, { "Live Weather & Radar": liveRadarLayer }).addTo(map);
+                L.control.layers(null, { 'Live Weather & Radar': liveRadarLayer }).addTo(map);
             }
         })
         .catch(err => {
-            console.warn("Radar tile layer skipped:", err);
+            console.warn('Radar tile layer skipped:', err);
         });
 
-    // CRITICAL: Force Leaflet to recalculate size after DOM paint to remove white boxes
     setTimeout(() => {
         map.invalidateSize();
     }, 200);

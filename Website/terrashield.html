@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TerraShield - Climate & Community Dashboard</title>
     <link rel="icon" type="image/png" href="images/Terra Shield.png">
-    
+
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -19,147 +19,141 @@
         <img src="images/Terra Shield.png" alt="TerraShield Logo" class="taskbar-logo">
         <div class="taskbar-info">
             <h1 class="brand-title">TerraShield</h1>
-            <p class="motto-text">We help make the world a better place by inpowering you to help the world become a better place</p>
+            <p class="motto-text">We help make the world a better place by <strong>empowering</strong> you to help the world become a better place</p>
         </div>
     </header>
 
-    <div class="app-container">
-    <!-- Dashboard Grid & rest of your code goes here -->
-        
+    <main class="app-container">
         <!-- Environmental Metrics Dashboard Grid -->
         <section class="dashboard-grid" aria-label="Environmental Metrics">
             <div class="card metric-card">
                 <div class="header-row">
-                    <h3 class="title">Air Quality (AQI)</h3>
+                    <h2 class="title">Air Quality (AQI)</h2>
                     <span class="status-badge-good">Good</span>
                 </div>
-                <div class="value">
-                    20/500
-                </div>
-                <div>
-                    A 0–500 scale that measures air pollution levels and potential health risks.
-                </div>
+                <div class="value">20/500</div>
+                <p class="metric-desc">A 0–500 scale that measures air pollution levels and potential health risks.</p>
             </div>
 
             <div class="card metric-card">
                 <div class="header-row">
-                    <h3 class="title">Tree Cover</h3>
+                    <h2 class="title">Tree Cover</h2>
                     <span class="status-badge-bad">Bad</span>
                 </div>
-                <div class="value">
-                    20/100
-                </div>
-                <div>
-                    A measurement of how much an area is shaded by trees.
-                </div>
+                <div class="value">20/100</div>
+                <p class="metric-desc">A measurement of how much an area is shaded by trees.</p>
             </div>
 
             <div class="card metric-card">
                 <div class="header-row">
-                    <h3 class="title">Heat Index</h3>
+                    <h2 class="title">Heat Index</h2>
                     <span class="status-badge-good">Good</span>
                 </div>
-                <div class="value">
-                    85°F
-                </div>
-                <div>
-                    A "feels-like" temperature that combines air heat and humidity.
-                </div>
+                <div class="value">85°F</div>
+                <p class="metric-desc">A "feels-like" temperature that combines air heat and humidity.</p>
             </div>
 
             <div class="card metric-card">
                 <div class="header-row">
-                    <h3 class="title">Local Water Quality</h3>
+                    <h2 class="title">Local Water Quality</h2>
                     <span class="status-badge-good">Good</span>
                 </div>
-                <div class="value">
-                    90/100
-                </div>
-                <div>
-                    A score or set of benchmarks that shows whether local water is clean and safe.
-                </div>
+                <div class="value">90/100</div>
+                <p class="metric-desc">A score or set of benchmarks that shows whether local water is clean and safe.</p>
             </div>
         </section>
 
         <!-- Global Climate Tracking Map Section -->
-        <section class="map-section">
-            <h2 class="section-heading">Global Climate Tracking Map</h2>
+        <section class="map-section" aria-labelledby="map-heading">
+            <h2 id="map-heading" class="section-heading">Global Climate Tracking Map</h2>
             <div id="climate-map"></div>
         </section>
 
         <!-- Community Projects Section -->
-        <section class="projects-section">
+        <section class="projects-section" aria-labelledby="projects-heading">
             <div class="projects-header-card">
-                <h2>Community Projects</h2>
-                <p>Join Local community projects around you</p>
-                
-                <div class="filter-pills">
-                    <button class="pill active" data-filter="all">All Projects</button>
-                    <button class="pill" data-filter="energy">⚡ Energy</button>
-                    <button class="pill" data-filter="water">💧 Water</button>
-                    <button class="pill" data-filter="trees">🌳 Trees</button>
+                <h2 id="projects-heading">Community Projects</h2>
+                <p>Join local community projects around you</p>
+
+                <div class="filter-pills" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="pill active" data-filter="all">All Projects</button>
+                    <button type="button" class="pill" data-filter="energy">⚡ Energy</button>
+                    <button type="button" class="pill" data-filter="water">💧 Water</button>
+                    <button type="button" class="pill" data-filter="trees">🌳 Trees</button>
                 </div>
             </div>
 
-            <!-- Project Card 1 -->
-            <div class="project-card" data-category="trees">
-                <div class="project-image-placeholder"></div>
-                <div class="project-details">
-                    <div class="project-top-info">
-                        <div>
-                            <span class="project-type">Tree Cover Initiative</span>
-                            <h3 class="project-title">Urban Reforestation Drive</h3>
+            <div id="projects-list">
+                <!-- Project Card 1 -->
+                <article class="project-card" data-category="trees">
+                    <div class="project-image-placeholder" aria-hidden="true"></div>
+                    <div class="project-details">
+                        <div class="project-top-info">
+                            <div>
+                                <span class="project-type">Tree Cover Initiative</span>
+                                <h3 class="project-title">Urban Reforestation Drive</h3>
+                            </div>
+                            <div class="location-tag">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                2.4 miles away
+                            </div>
                         </div>
-                        <div class="location-tag">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            2.4 miles away
+
+                        <div class="progress-container">
+                            <div class="progress-labels">
+                                <span>Goal Progress</span>
+                                <span>340 / 500 trees</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 68%;"></div>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="progress-container">
-                        <div class="progress-labels">
-                            <span>Goal Progress</span>
-                            <span>340 / 500 trees</span>
+                </article>
+
+                <!-- Project Card 2 -->
+                <article class="project-card" data-category="energy">
+                    <div class="project-image-placeholder energy-gradient" aria-hidden="true"></div>
+                    <div class="project-details">
+                        <div class="project-top-info">
+                            <div>
+                                <span class="project-type">Clean Energy</span>
+                                <h3 class="project-title">Community Solar Array Setup</h3>
+                            </div>
+                            <div class="location-tag">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                5.1 miles away
+                            </div>
                         </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 68%;"></div>
+
+                        <div class="progress-container">
+                            <div class="progress-labels">
+                                <span>Goal Progress</span>
+                                <span>42 / 50 panels</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 84%;"></div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
 
-            <!-- Project Card 2 -->
-            <div class="project-card" data-category="energy">
-                <div class="project-image-placeholder energy-gradient"></div>
-                <div class="project-details">
-                    <div class="project-top-info">
-                        <div>
-                            <span class="project-type">Clean Energy</span>
-                            <h3 class="project-title">Community Solar Array Setup</h3>
-                        </div>
-                        <div class="location-tag">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            5.1 miles away
-                        </div>
-                    </div>
-                    
-                    <div class="progress-container">
-                        <div class="progress-labels">
-                            <span>Goal Progress</span>
-                            <span>42 / 50 panels</span>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" style="width: 84%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p id="no-projects-msg" class="empty-state" hidden>
+                No local community projects are listed under this category yet. Check back soon or select <strong>All Projects</strong>.
+            </p>
         </section>
-    </div>
+    </main>
 
     <!-- Leaflet JS CDN -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-    
+
     <!-- Custom JS -->
     <script src="script.js"></script>
 </body>
