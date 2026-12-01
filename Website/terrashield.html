@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TerraShield - Climate & Community Dashboard</title>
+    <title>TerraShield — Climate & Community Dashboard</title>
     <link rel="icon" type="image/png" href="images/Terra Shield.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -16,64 +21,107 @@
 
     <!-- Top Taskbar -->
     <header class="top-taskbar">
-        <img src="images/Terra Shield.png" alt="TerraShield Logo" class="taskbar-logo">
-        <div class="taskbar-info">
-            <h1 class="brand-title">TerraShield</h1>
-            <p class="motto-text">We help make the world a better place by <strong>empowering</strong> you to help the world become a better place</p>
+        <div class="taskbar-inner">
+            <div class="brand-cluster">
+                <img src="images/Terra Shield.png" alt="TerraShield Logo" class="taskbar-logo">
+                <div class="taskbar-info">
+                    <div class="brand-row">
+                        <h1 class="brand-title">TerraShield</h1>
+                        <span class="live-pill"><span class="live-dot"></span>Live Monitor</span>
+                    </div>
+                    <p class="motto-text">We help make the world a better place by <strong>empowering</strong> you to protect it.</p>
+                </div>
+            </div>
         </div>
     </header>
 
     <main class="app-container">
         <!-- Environmental Metrics Dashboard Grid -->
         <section class="dashboard-grid" aria-label="Environmental Metrics">
-            <div class="card metric-card">
+            <article class="card metric-card">
                 <div class="header-row">
-                    <h2 class="title">Air Quality (AQI)</h2>
-                    <span class="status-badge-good">Good</span>
+                    <div class="metric-label">
+                        <span class="metric-icon icon-air" aria-hidden="true">🌬️</span>
+                        <h2 class="title">Air Quality (AQI)</h2>
+                    </div>
+                    <span id="aqi-badge" class="status-badge status-good">Syncing...</span>
                 </div>
-                <div class="value">20/500</div>
-                <p class="metric-desc">A 0–500 scale that measures air pollution levels and potential health risks.</p>
-            </div>
+                <div class="value-row">
+                    <span id="aqi-value" class="value">--</span>
+                    <span class="value-unit">/ 500 US AQI</span>
+                </div>
+                <p id="aqi-desc" class="metric-desc">Live US Air Quality Index for San Antonio, TX.</p>
+            </article>
 
-            <div class="card metric-card">
+            <article class="card metric-card">
                 <div class="header-row">
-                    <h2 class="title">Tree Cover</h2>
-                    <span class="status-badge-bad">Bad</span>
+                    <div class="metric-label">
+                        <span class="metric-icon icon-trees" aria-hidden="true">🌳</span>
+                        <h2 class="title">Tree Cover</h2>
+                    </div>
+                    <span class="status-badge status-bad">Baseline</span>
                 </div>
-                <div class="value">20/100</div>
-                <p class="metric-desc">A measurement of how much an area is shaded by trees.</p>
-            </div>
+                <div class="value-row">
+                    <span class="value">20</span>
+                    <span class="value-unit">/ 100</span>
+                </div>
+                <p class="metric-desc">Regional canopy baseline; percentage of local surface shaded by trees.</p>
+            </article>
 
-            <div class="card metric-card">
+            <article class="card metric-card">
                 <div class="header-row">
-                    <h2 class="title">Heat Index</h2>
-                    <span class="status-badge-good">Good</span>
+                    <div class="metric-label">
+                        <span class="metric-icon icon-heat" aria-hidden="true">☀️</span>
+                        <h2 class="title">Heat Index</h2>
+                    </div>
+                    <span id="heat-badge" class="status-badge status-good">Syncing...</span>
                 </div>
-                <div class="value">85°F</div>
-                <p class="metric-desc">A "feels-like" temperature that combines air heat and humidity.</p>
-            </div>
+                <div class="value-row">
+                    <span id="heat-value" class="value">--°F</span>
+                    <span class="value-unit">feels like</span>
+                </div>
+                <p id="heat-desc" class="metric-desc">Live apparent temperature combining heat, humidity, and wind.</p>
+            </article>
 
-            <div class="card metric-card">
+            <article class="card metric-card">
                 <div class="header-row">
-                    <h2 class="title">Local Water Quality</h2>
-                    <span class="status-badge-good">Good</span>
+                    <div class="metric-label">
+                        <span class="metric-icon icon-water" aria-hidden="true">💧</span>
+                        <h2 class="title">Water Quality</h2>
+                    </div>
+                    <span class="status-badge status-good">Baseline</span>
                 </div>
-                <div class="value">90/100</div>
-                <p class="metric-desc">A score or set of benchmarks that shows whether local water is clean and safe.</p>
-            </div>
+                <div class="value-row">
+                    <span class="value">90</span>
+                    <span class="value-unit">/ 100</span>
+                </div>
+                <p class="metric-desc">Regional watershed benchmark indicating local water cleanliness.</p>
+            </article>
         </section>
 
         <!-- Global Climate Tracking Map Section -->
         <section class="map-section" aria-labelledby="map-heading">
-            <h2 id="map-heading" class="section-heading">Global Climate Tracking Map</h2>
-            <div id="climate-map"></div>
+            <div class="section-header-bar">
+                <div>
+                    <h2 id="map-heading" class="section-heading">Global Climate Tracking Map</h2>
+                    <p class="section-sub">Interactive radar overlay and global environmental telemetry</p>
+                </div>
+            </div>
+            <div class="map-frame">
+                <div id="climate-map"></div>
+            </div>
         </section>
 
         <!-- Community Projects Section -->
         <section class="projects-section" aria-labelledby="projects-heading">
             <div class="projects-header-card">
-                <h2 id="projects-heading">Community Projects</h2>
-                <p>Join local community projects around you</p>
+                <div class="projects-header-top">
+                    <div>
+                        <h2 id="projects-heading">Community Projects</h2>
+                        <p>Join local sustainability initiatives happening around you</p>
+                    </div>
+                    <span class="project-count-badge" id="project-count">3 Projects</span>
+                </div>
 
                 <div class="filter-pills" role="group" aria-label="Filter projects by category">
                     <button type="button" class="pill active" data-filter="all">All Projects</button>
@@ -83,32 +131,47 @@
                 </div>
             </div>
 
-            <div id="projects-list">
+            <div id="projects-list" class="projects-list">
                 <!-- Project Card 1 -->
                 <article class="project-card" data-category="trees">
-                    <div class="project-image-placeholder" aria-hidden="true"></div>
+                    <div class="project-thumb thumb-trees" aria-hidden="true">
+                        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="92" cy="26" r="12" fill="#FDE68A" fill-opacity="0.9"/>
+                            <path d="M0 84C24 72 48 76 74 82C96 87 108 80 120 78V110H0V84Z" fill="#15803D"/>
+                            <path d="M0 92C30 84 62 90 92 86C106 84 114 86 120 88V110H0V92Z" fill="#166534"/>
+                            <rect x="43" y="56" width="6" height="28" rx="2" fill="#78350F"/>
+                            <circle cx="46" cy="46" r="18" fill="#22C55E"/>
+                            <circle cx="35" cy="52" r="12" fill="#16A34A"/>
+                            <circle cx="57" cy="52" r="12" fill="#4ADE80"/>
+                            <rect x="77" y="64" width="5" height="20" rx="2" fill="#78350F"/>
+                            <circle cx="79.5" cy="56" r="13" fill="#16A34A"/>
+                        </svg>
+                    </div>
                     <div class="project-details">
                         <div class="project-top-info">
                             <div>
-                                <span class="project-type">Tree Cover Initiative</span>
+                                <span class="project-type badge-trees">🌳 Tree Cover Initiative</span>
                                 <h3 class="project-title">Urban Reforestation Drive</h3>
                             </div>
-                            <div class="location-tag">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                2.4 miles away
+                            <div class="project-actions">
+                                <span class="location-tag">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    2.4 mi away
+                                </span>
+                                <button type="button" class="join-btn" data-current="340" data-goal="500" data-unit="trees">Join Project</button>
                             </div>
                         </div>
 
                         <div class="progress-container">
                             <div class="progress-labels">
                                 <span>Goal Progress</span>
-                                <span>340 / 500 trees</span>
+                                <span class="progress-text">340 / 500 trees (68%)</span>
                             </div>
                             <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" style="width: 68%;"></div>
+                                <div class="progress-bar-fill fill-trees" style="width: 68%;"></div>
                             </div>
                         </div>
                     </div>
@@ -116,29 +179,80 @@
 
                 <!-- Project Card 2 -->
                 <article class="project-card" data-category="energy">
-                    <div class="project-image-placeholder energy-gradient" aria-hidden="true"></div>
+                    <div class="project-thumb thumb-energy" aria-hidden="true">
+                        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="88" cy="28" r="14" fill="#FBBF24"/>
+                            <path d="M0 86C34 78 82 80 120 88V110H0V86Z" fill="#0F766E"/>
+                            <polygon points="24,78 44,46 84,46 72,78" fill="#1E3A8A" stroke="#93C5FD" stroke-width="2"/>
+                            <line x1="34" y1="62" x2="78" y2="62" stroke="#93C5FD" stroke-width="1.5"/>
+                            <line x1="56" y1="46" x2="48" y2="78" stroke="#93C5FD" stroke-width="1.5"/>
+                            <rect x="48" y="78" width="6" height="12" fill="#334155"/>
+                        </svg>
+                    </div>
                     <div class="project-details">
                         <div class="project-top-info">
                             <div>
-                                <span class="project-type">Clean Energy</span>
+                                <span class="project-type badge-energy">⚡ Clean Energy</span>
                                 <h3 class="project-title">Community Solar Array Setup</h3>
                             </div>
-                            <div class="location-tag">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                5.1 miles away
+                            <div class="project-actions">
+                                <span class="location-tag">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    5.1 mi away
+                                </span>
+                                <button type="button" class="join-btn" data-current="42" data-goal="50" data-unit="panels">Join Project</button>
                             </div>
                         </div>
 
                         <div class="progress-container">
                             <div class="progress-labels">
                                 <span>Goal Progress</span>
-                                <span>42 / 50 panels</span>
+                                <span class="progress-text">42 / 50 panels (84%)</span>
                             </div>
                             <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" style="width: 84%;"></div>
+                                <div class="progress-bar-fill fill-energy" style="width: 84%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 -->
+                <article class="project-card" data-category="water">
+                    <div class="project-thumb thumb-water" aria-hidden="true">
+                        <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 22C60 22 40 48 40 62C40 73.0457 48.9543 82 60 82C71.0457 82 80 73.0457 80 62C80 48 60 22 60 22Z" fill="#38BDF8"/>
+                            <path d="M53 60C53 65 56 69 61 70" stroke="#E0F2FE" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M0 88C24 82 48 92 72 86C96 80 110 86 120 88V110H0V88Z" fill="#0284C7"/>
+                        </svg>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-top-info">
+                            <div>
+                                <span class="project-type badge-water">💧 Watershed Protection</span>
+                                <h3 class="project-title">Creek Basin Cleanup & Testing</h3>
+                            </div>
+                            <div class="project-actions">
+                                <span class="location-tag">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    1.8 mi away
+                                </span>
+                                <button type="button" class="join-btn" data-current="18" data-goal="30" data-unit="volunteers">Join Project</button>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-labels">
+                                <span>Goal Progress</span>
+                                <span class="progress-text">18 / 30 volunteers (60%)</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill fill-water" style="width: 60%;"></div>
                             </div>
                         </div>
                     </div>
@@ -146,7 +260,7 @@
             </div>
 
             <p id="no-projects-msg" class="empty-state" hidden>
-                No local community projects are listed under this category yet. Check back soon or select <strong>All Projects</strong>.
+                No local community projects are listed under this category yet. Select <strong>All Projects</strong> to view active drives.
             </p>
         </section>
     </main>
